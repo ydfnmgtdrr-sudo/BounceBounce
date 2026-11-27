@@ -1465,6 +1465,25 @@ boot();
        · Tests (Standsprung, Reach, VISA-P, 3RM → 1RM) im Sprung-Tab
        · Wochenplan mit Warnungen, Guide-Abschnitt, Hinweis in M5/M6
      ========================================================================== -->
+  <!-- ==========================================================================
+     MAKROZYKLUS-2 ADD-ON  ·  Sehne → Power  ·  v1.1  (2026-11-10)
+
+     EINFÜGEN:  diesen ganzen Block ans Ende der App setzen, direkt vor dem
+                schließenden body-Tag — NACH dem Knie-Block-Add-on.
+                MZ1 (M1–M6 und Knie-Block) bleibt unverändert.
+
+     ENTFERNEN: Block wieder löschen. Deine MZ2-Daten bleiben im Speicher
+                (vb_training, vb_settings.mz2) und sind im Backup enthalten.
+
+     WAS ES MACHT:
+       · Makrozyklus 2 nach M6: 8 Mesozyklen à 3 Wochen (A, B1–B3, C1–C3, D)
+       · die ersten 13 Wochen in der Saison (Halle + Spiel), danach
+         Off-Season mit Sprung-Session am Samstag (Timer)
+       · Knie-Ampel aus Morgen-Check und Trainingsschmerz, 21-Tage-Verlauf
+       · Übergänge A→B, B→C und kurze Kontakte, "Mesozyklus wiederholen"
+       · Tests (Standsprung, Reach, VISA-P, 3RM → 1RM) im Sprung-Tab
+       · Wochenplan mit Warnungen, Guide-Abschnitt, Hinweis in M5/M6
+     ========================================================================== -->
 <style>
 #knee-banner{display:none !important}
 .mz-macro{margin-bottom:15px}
@@ -1644,7 +1663,7 @@ boot();
     hold_lp: { n: 'Beinpresse einbeinig — Haltesätze bei 90°', cat: 'Iso', k: 'hold', tempo: '3 s halten',
       c: 'Pro Satz 4 Wiederholungen je Bein: bis 90° Kniewinkel absenken, 3 s halten, hochdrücken. Last so, dass das Halten deutlich schwer ist (etwa 80–90 % Anstrengung), Schmerz höchstens 2–3/10. Steigern, wenn alle Sätze sauber gehen. Protokoll nach Mersmann 2021: zweimal pro Woche über eine Saison.' },
     sq_hsr: { n: 'Back Squat Heavy-Slow', cat: 'Squat', k: 'lift', lift: 'back_squat', tempo: '3↓ 3↑',
-      c: '3 s runter, 3 s hoch, unten nicht federn, kein Grinden. Nur so tief, wie es schmerzarm bleibt — anfangs Box auf Parallelhöhe, ab Phase B tiefer, wenn es ruhig bleibt. Last so wählen, dass 2–3 saubere Wiederholungen übrig bleiben; die %-Werte sind Richtwerte, das langsame Tempo drückt die Last.' },
+      c: '3 s runter, 3 s hoch, unten nicht federn, kein Grinden. Hüfte und Knie gleichzeitig beugen, Brust leicht vor — so teilen sich Gesäß und Quadrizeps die Arbeit. Nur so tief, wie es schmerzarm bleibt — anfangs Box auf Parallelhöhe, ab Phase B tiefer, wenn es ruhig bleibt. Last so wählen, dass 2–3 saubere Wiederholungen übrig bleiben; die %-Werte sind Richtwerte, das langsame Tempo drückt die Last.' },
     sq: { n: 'Back Squat — Erhalt', cat: 'Squat', k: 'lift', lift: 'back_squat',
       c: 'Volumen runter, Last bleibt. Schnell und sauber, 2–3 Wiederholungen im Tank.' },
     sq_pause: { n: 'Pause Squat — Doubles', cat: 'Squat', k: 'lift', lift: 'back_squat', tempo: '2 s Pause',
@@ -1674,9 +1693,11 @@ boot();
     hpc_3rm: { n: 'Hang Power Clean — 3RM-Test', cat: 'Olympic', k: 'lift', lift: 'hang_clean', test: true,
       c: 'Optional und nur bei Grün. In Stufen steigern, die Technik muss schnell bleiben. Wenn du testest, entfallen die Arbeitssätze danach.' },
     rdl: { n: 'Romanian Deadlift', cat: 'Hinge', k: 'lift', lift: 'rdl',
-      c: 'Hüfte nach hinten, Rücken neutral, Dehnung in den Hamstrings. Hüftdominant und kniefreundlich.' },
+      c: 'Knie leicht beugen und dann fixieren — sie wandern nicht weiter nach vorn. Hüfte nach hinten schieben, bis die Hamstrings ziehen, Stange am Bein, Rücken neutral. Hoch, indem du die Hüfte nach vorn schiebst und oben das Gesäß anspannst, ohne ins Hohlkreuz zu gehen. Spürst du vor allem die Oberschenkel-Vorderseite, beugst du die Knie zu stark: Gewicht runter.' },
     hip: { n: 'Hip Thrust', cat: 'Hinge', k: 'lift', lift: 'hip_thrust',
-      c: 'Volle Hüftstreckung, 1 s oben halten. Gesäßkraft hält die Sprungleistung, ohne das Knie zu belasten.' },
+      c: 'Kinn Richtung Brust, Rippen unten, Becken oben leicht nach hinten gekippt. Schienbeine oben etwa senkrecht — Füße zu weit vorn = Hamstrings, zu nah = Quads. Volle Hüftstreckung, 1 s halten.' },
+    bss: { n: 'Bulgarian Split Squat — hüftbetont', cat: 'Squat', k: 'lift', tempo: '3↓',
+      c: 'Hinterer Fuß auf der Bank, langer Schritt: Das vordere Schienbein bleibt etwa senkrecht. Oberkörper 30–45° nach vorn, Kurzhanteln hängen neben dem vorderen Fuß. Runter, bis die vordere Hüfte etwa auf Kniehöhe ist, Druck über Ferse und Mittelfuß, hoch durch Strecken der Hüfte. Langer Schritt und Vorlage verschieben die Arbeit vom Quadrizeps zum Gesäß und entlasten das Knie. Schwächere Seite zuerst, sie gibt Gewicht und Wiederholungen vor. Schmerz höchstens 2/10, sonst Tiefe reduzieren. kg = Gesamtgewicht beider Hanteln.' },
     nordic: { n: 'Nordic Hamstring Curl', cat: 'Hinge', k: 'bw',
       c: 'So langsam ablassen, wie du kontrollieren kannst, mit den Händen abfangen. Starke Hamstrings entlasten das Knie bei der Landung.' },
     copen: { n: 'Copenhagen Plank', cat: 'Reha', k: 'bw',
@@ -1747,7 +1768,7 @@ boot();
       days: {
         A: [e('iso_sp', 5, '45 s'), e('sq_hsr', 4, 8, [0.65, 0.70], { n: 'Back Squat Heavy-Slow (bis parallel)' }), e('lp_hsr', 3, 8, [0.55, 0.60]),
             e('iso_ext', 3, '45 s je Bein'), e('calf_seat', 3, 10), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 3, '45 s'), e('pogo', 2, 10), TEST, e('cpull', 4, 3, [0.75, 0.80]), e('rdl', 4, 6, [0.65, 0.70]),
+        B: [e('iso_sp', 3, '45 s'), e('pogo', 2, 10), TEST, e('cpull', 4, 3, [0.75, 0.80]), e('bss', 2, '8 je Bein', null, { n: 'Bulgarian Split Squat — Technik ohne Gewicht' }), e('rdl', 4, 6, [0.65, 0.70]),
             e('hip', 4, 8, [0.70, 0.725]), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 5, [0.70, 0.725], { iso: 5 })
       } },
@@ -1757,7 +1778,7 @@ boot();
       days: {
         A: [e('iso_sp', 2, '30 s'), e('sq_hsr', 4, 8, [0.70, 0.725]), e('lp_hsr', 3, 8, [0.60, 0.625]), e('ext_hsr', 3, '10 je Bein'),
             e('calf_seat', 3, 10), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), e('pogo', 3, 10), TEST, e('land', 2, 5), e('cpull', 4, 3, [0.80, 0.825]), e('rdl', 4, 6, [0.70, 0.725]),
+        B: [e('iso_sp', 2, '30 s'), e('pogo', 3, 10), TEST, e('land', 2, 5), e('cpull', 4, 3, [0.80, 0.825]), e('bss', 3, '8 je Bein'), e('rdl', 3, 6, [0.70, 0.725]),
             e('hip', 4, 8, [0.725, 0.75]), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 5, [0.725, 0.75])
       } },
@@ -1767,7 +1788,7 @@ boot();
       days: {
         A: [e('iso_sp', 2, '30 s'), e('sq_hsr', 4, 6, [0.75, 0.775]), e('hold_lp', 5, '4 × 3 s je Bein'), e('ext_hsr', 3, '8 je Bein'),
             e('calf_seat', 3, 8), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), e('pogo', 3, 10), TEST, e('land', 2, 5), e('hpc', 5, 3, [0.70, 0.725]), e('rdl', 4, 5, [0.75, 0.775]),
+        B: [e('iso_sp', 2, '30 s'), e('pogo', 3, 10), TEST, e('land', 2, 5), e('hpc', 5, 3, [0.70, 0.725]), e('bss', 3, '8 je Bein'), e('rdl', 3, 5, [0.75, 0.775]),
             e('hip', 4, 6, [0.75, 0.775]), e('hold_lp', 5, '4 × 3 s je Bein'), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 4, [0.775, 0.80])
       } },
@@ -1779,7 +1800,7 @@ boot();
             e('sq_hsr', 5, 5, [0.775, 0.80], { n: 'Back Squat — 3 s runter', tempo: '3↓',
               c: '3 s runter, normal hoch. Volle Tiefe, wenn sie schmerzarm ist, 2 Wiederholungen im Tank. In W3 entfallen diese Sätze, wenn du das 3RM testest.' }),
             e('hold_lp', 5, '4 × 3 s je Bein'), e('ext_hsr', 3, '8 je Bein'), e('calf_seat', 3, 8), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), e('pogo', 3, 10), TEST, e('land', 2, 5), e('hpc_3rm', 1, '3RM', null, { w: W3 }), e('hpc', 5, 2, [0.75, 0.80]),
+        B: [e('iso_sp', 2, '30 s'), e('pogo', 3, 10), TEST, e('land', 2, 5), e('hpc_3rm', 1, '3RM', null, { w: W3 }), e('hpc', 5, 2, [0.75, 0.80]), e('bss', 3, '6 je Bein'),
             e('rdl', 3, 5, [0.775, 0.80]), e('hip', 3, 6, [0.775, 0.80]), e('hold_lp', 5, '4 × 3 s je Bein'), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 3, [0.80, 0.825])
       } },
@@ -1789,7 +1810,7 @@ boot();
       days: {
         A: [e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('sj', 4, 4), e('sq_pause', 4, 2, [0.75, 0.80]), e('sq_back', 2, 6, [0.70, 0.70]),
             e('ext_ecc', 3, '5 je Bein'), e('calf_seat', 3, 8), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), TEST, e('broad', 4, 4), e('hpc', 5, 2, [0.80, 0.825]), e('rdl', 3, 5, [0.75, 0.775]),
+        B: [e('iso_sp', 2, '30 s'), TEST, e('broad', 4, 4), e('hpc', 5, 2, [0.80, 0.825]), e('bss', 3, '6 je Bein', null, { tempo: '2↓' }), e('rdl', 3, 5, [0.75, 0.775]),
             e('hip', 3, 6, [0.80, 0.80]), e('hold_lp', 3, '4 × 3 s je Bein'), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 3, [0.80, 0.825], { bench: '6', pull: '4' }),
         S: [e('timer', 1, '', null, { min: [5, 10, 5] })]
@@ -1800,7 +1821,7 @@ boot();
       days: {
         A: [e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('hurdle', 4, 4), e('sq_pause', 3, 2, [0.80, 0.80]), e('sq_single', 1, 1, [0.88, 0.90], { w: W12 }),
             e('sq_back', 2, 6, [0.70, 0.70]), e('ext_ecc', 3, '5 je Bein'), e('calf_seat', 3, 8), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), TEST, e('ddip', 4, 4), e('hpc', 5, 2, [0.825, 0.85]), e('rdl', 3, 5, [0.775, 0.80]),
+        B: [e('iso_sp', 2, '30 s'), TEST, e('ddip', 4, 4), e('hpc', 5, 2, [0.825, 0.85]), e('bss', 3, '6 je Bein', null, { tempo: '2↓' }), e('rdl', 3, 5, [0.775, 0.80]),
             e('hip', 3, 6, [0.80, 0.825]), e('hold_lp', 3, '4 × 3 s je Bein'), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 3, [0.825, 0.85], { bench: '6', pull: '4' }),
         S: [e('reach', 3, '1 Versuch', null, { w: W3 }), e('timer', 1, '', null, { min: [15, 20, 10] })]
@@ -1811,7 +1832,7 @@ boot();
       days: {
         A: [e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('hurdle', 4, 4), e('sq_pause', 2, 2, [0.80, 0.825]), e('sq_single', 1, 1, [0.90, 0.93], { w: W12 }),
             e('sq_back', 2, 6, [0.70, 0.70]), e('ext_ecc', 3, '5 je Bein'), e('calf_seat', 3, 8), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), TEST, e('depth', 3, 4), e('hpc', 4, 2, [0.85, 0.85]), e('rdl', 3, 5, [0.80, 0.80]),
+        B: [e('iso_sp', 2, '30 s'), TEST, e('depth', 3, 4), e('hpc', 4, 2, [0.85, 0.85]), e('bss', 3, '6 je Bein', null, { tempo: '2↓' }), e('rdl', 3, 5, [0.80, 0.80]),
             e('hip', 3, 5, [0.825, 0.825]), e('hold_lp', 3, '4 × 3 s je Bein'), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 3, [0.85, 0.875], { bench: '6', pull: '4' }),
         S: [e('timer', 1, '', null, { min: [20, 20, 10] })]
@@ -1822,7 +1843,7 @@ boot();
       weeks: [
         { A: [e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('sj', 3, 4), e('sq', 3, 3, 0.85), e('ext_hsr', 2, '8 je Bein'),
               e('calf_seat', 2, 8), e('calf_sl', 2, '10 je Seite'), e('abd', 2, '15 je Seite')],
-          B: [e('iso_sp', 2, '30 s'), e('hpc', 3, 2, 0.85), e('rdl', 2, 5, 0.75), e('hip', 2, 6, 0.80), e('hold_lp', 3, '4 × 3 s je Bein'), e('nordic', 2, 5)],
+          B: [e('iso_sp', 2, '30 s'), e('hpc', 3, 2, 0.85), e('bss', 2, '6 je Bein', null, { tempo: '2↓' }), e('rdl', 2, 5, 0.75), e('hip', 2, 6, 0.80), e('hold_lp', 3, '4 × 3 s je Bein'), e('nordic', 2, 5)],
           C: dayCLight(3, 3, 0.80),
           S: [e('timer', 1, '', null, { min: [10, 10, 10] })] },
         { A: [e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('sjtest', 3, '1 Versuch'),
@@ -1834,7 +1855,7 @@ boot();
           C: dayCLight(3, 3, 0.80),
           S: [e('reach', 3, '1 Versuch')] },
         { A: [e('iso_sp', 2, '30 s'), e('sq_hsr', 2, 6, 0.70), e('ext_hsr', 2, '8 je Bein'), e('calf_seat', 2, 10), e('abd', 2, '15 je Seite')],
-          B: [e('iso_sp', 2, '30 s'), e('hpc', 3, 2, 0.75), e('rdl', 2, 5, 0.70), e('hip', 2, 8, 0.70), e('nordic', 2, 5)],
+          B: [e('iso_sp', 2, '30 s'), e('hpc', 3, 2, 0.75), e('bss', 2, '8 je Bein'), e('rdl', 2, 5, 0.70), e('hip', 2, 8, 0.70), e('nordic', 2, 5)],
           C: dayCLight(3, 5, 0.70),
           S: [] }
       ] }
@@ -2950,5 +2971,3 @@ boot();
   render();
 })();
 </script>
-</body>
-</html>
