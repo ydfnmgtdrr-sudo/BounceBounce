@@ -1447,7 +1447,7 @@ boot();
 })();
 </script>
 <!-- ==========================================================================
-     MAKROZYKLUS-2 ADD-ON  ·  Sehne → Power  ·  v1.0  (2026-10-20)
+     MAKROZYKLUS-2 ADD-ON  ·  Sehne → Power  ·  v1.3  (2026-12-15)
 
      EINFÜGEN:  diesen ganzen Block ans Ende der App setzen, direkt vor dem
                 schließenden body-Tag — NACH dem Knie-Block-Add-on.
@@ -1457,32 +1457,18 @@ boot();
                 (vb_training, vb_settings.mz2) und sind im Backup enthalten.
 
      WAS ES MACHT:
-       · Makrozyklus 2 nach M6: 8 Mesozyklen à 3 Wochen (A, B1–B3, C1–C3, D)
+       · Makrozyklus 2 nach M6: 8 Mesozyklen à 3 Wochen (A, K1–K3, C1–C3, D)
        · die ersten 13 Wochen in der Saison (Halle + Spiel), danach
          Off-Season mit Sprung-Session am Samstag (Timer)
        · Knie-Ampel aus Morgen-Check und Trainingsschmerz, 21-Tage-Verlauf
-       · Übergänge A→B, B→C und kurze Kontakte, "Mesozyklus wiederholen"
+       · Übergang A→K und kurze Kontakte, "Mesozyklus wiederholen"
        · Tests (Standsprung, Reach, VISA-P, 3RM → 1RM) im Sprung-Tab
        · Wochenplan mit Warnungen, Guide-Abschnitt, Hinweis in M5/M6
-     ========================================================================== -->
-  <!-- ==========================================================================
-     MAKROZYKLUS-2 ADD-ON  ·  Sehne → Power  ·  v1.1  (2026-11-10)
-
-     EINFÜGEN:  diesen ganzen Block ans Ende der App setzen, direkt vor dem
-                schließenden body-Tag — NACH dem Knie-Block-Add-on.
-                MZ1 (M1–M6 und Knie-Block) bleibt unverändert.
-
-     ENTFERNEN: Block wieder löschen. Deine MZ2-Daten bleiben im Speicher
-                (vb_training, vb_settings.mz2) und sind im Backup enthalten.
-
-     WAS ES MACHT:
-       · Makrozyklus 2 nach M6: 8 Mesozyklen à 3 Wochen (A, B1–B3, C1–C3, D)
-       · die ersten 13 Wochen in der Saison (Halle + Spiel), danach
-         Off-Season mit Sprung-Session am Samstag (Timer)
-       · Knie-Ampel aus Morgen-Check und Trainingsschmerz, 21-Tage-Verlauf
-       · Übergänge A→B, B→C und kurze Kontakte, "Mesozyklus wiederholen"
-       · Tests (Standsprung, Reach, VISA-P, 3RM → 1RM) im Sprung-Tab
-       · Wochenplan mit Warnungen, Guide-Abschnitt, Hinweis in M5/M6
+       · v1.2: keine Beinpresse mehr (Hack Squat / Bulgarian), McGill Big 3
+         vor Gym A und B, rückenschonende Ausweichübungen in den Hinweisen
+       · v1.3: Knie ruhig → B1–B3 ersetzt durch K1–K3 (Kraft & Tempo in der
+         Saison): Power Clean, Kniebeuge mit Kontrastsprüngen, Jump Squats,
+         wöchentlicher Sprung-Check mit Müdigkeits-Vergleich
      ========================================================================== -->
 <style>
 #knee-banner{display:none !important}
@@ -1660,24 +1646,40 @@ boot();
       c: 'Schweres Band um einen Pfosten, in beide Kniekehlen. Zurücklehnen, Schienbeine senkrecht, 60–90° beugen und halten, etwa 70 % Anstrengung. Schmerz höchstens 3/10. Zugleich dein Aufwärmtest: Wird es von Satz zu Satz besser, ist die Sehne bereit. Ohne Band: Wandsitz.' },
     iso_ext: { n: 'Beinstrecker einbeinig — Isometrie 60°', cat: 'Iso', k: 'iso',
       c: 'Ein Bein, Knie etwa 60° gebeugt, Gewicht halten statt bewegen, etwa 70 % Anstrengung. Die Seite mit mehr Schmerz bekommt weniger Gewicht, nicht weniger Zeit. Schmerz höchstens 3/10.' },
-    hold_lp: { n: 'Beinpresse einbeinig — Haltesätze bei 90°', cat: 'Iso', k: 'hold', tempo: '3 s halten',
-      c: 'Pro Satz 4 Wiederholungen je Bein: bis 90° Kniewinkel absenken, 3 s halten, hochdrücken. Last so, dass das Halten deutlich schwer ist (etwa 80–90 % Anstrengung), Schmerz höchstens 2–3/10. Steigern, wenn alle Sätze sauber gehen. Protokoll nach Mersmann 2021: zweimal pro Woche über eine Saison.' },
+    hack_hold: { n: 'Hack Squat — Haltesätze bei 90°', cat: 'Iso', k: 'hold', tempo: '3 s halten',
+      c: 'Pro Satz 4 Wiederholungen: bis 90° Kniewinkel absenken, 3 s halten, hochdrücken. Last so, dass das Halten deutlich schwer ist (etwa 80–90 % Anstrengung), Schmerz höchstens 2–3/10. Steigern, wenn alle Sätze sauber gehen. Haltesätze bei 90° nach Mersmann 2021, zweimal pro Woche: hier beidbeinig, an Gym B einbeinig als Bulgarian mit Pause.' },
+    big3: { n: 'McGill Big 3 — Rumpf-Aufwärmen', cat: 'Core', k: 'bw',
+      c: 'Curl-up, Side Plank je Seite und Bird Dog je Seite, jede Position 10 s halten. Pyramide 5-3-1 Wiederholungen = eine Runde. Stabilisiert den Rumpf, ohne die Lendenwirbelsäule zu beugen — vor Kniebeuge, RDL und Cleans.' },
     sq_hsr: { n: 'Back Squat Heavy-Slow', cat: 'Squat', k: 'lift', lift: 'back_squat', tempo: '3↓ 3↑',
-      c: '3 s runter, 3 s hoch, unten nicht federn, kein Grinden. Hüfte und Knie gleichzeitig beugen, Brust leicht vor — so teilen sich Gesäß und Quadrizeps die Arbeit. Nur so tief, wie es schmerzarm bleibt — anfangs Box auf Parallelhöhe, ab Phase B tiefer, wenn es ruhig bleibt. Last so wählen, dass 2–3 saubere Wiederholungen übrig bleiben; die %-Werte sind Richtwerte, das langsame Tempo drückt die Last.' },
+      c: '3 s runter, 3 s hoch, unten nicht federn, kein Grinden. Hüfte und Knie gleichzeitig beugen, Brust leicht vor — so teilen sich Gesäß und Quadrizeps die Arbeit. Nur so tief, wie es schmerzarm bleibt — anfangs Box auf Parallelhöhe, ab Phase B tiefer, wenn es ruhig bleibt. Last so wählen, dass 2–3 saubere Wiederholungen übrig bleiben; die %-Werte sind Richtwerte, das langsame Tempo drückt die Last. Rücken gereizt: Hack Squat im gleichen Tempo statt Back Squat.' },
     sq: { n: 'Back Squat — Erhalt', cat: 'Squat', k: 'lift', lift: 'back_squat',
       c: 'Volumen runter, Last bleibt. Schnell und sauber, 2–3 Wiederholungen im Tank.' },
     sq_pause: { n: 'Pause Squat — Doubles', cat: 'Squat', k: 'lift', lift: 'back_squat', tempo: '2 s Pause',
-      c: '2 s Pause unten mit voller Spannung, dann explosiv hoch. Doubles bei 70–85 % sind THPs Lieblingsprotokoll: Kraft ohne Grinden. Immer nach der Sprung-Variante, nie davor.' },
+      c: '2 s Pause unten mit voller Spannung, dann explosiv hoch. Doubles bei 70–85 % sind THPs Lieblingsprotokoll: Kraft ohne Grinden. Immer nach der Sprung-Variante, nie davor. Rücken gereizt: Hack Squat mit Pause statt Back Squat.' },
     sq_single: { n: 'Back Squat — Top-Single', cat: 'Squat', k: 'lift', lift: 'back_squat',
       c: 'Nach den Pause-Doubles ein schneller, sauberer Single. Wird er langsam, ist für heute Schluss. Nur bei Grün; bei Gelb weglassen.' },
     sq_back: { n: 'Back Squat Backoff — Heavy-Slow', cat: 'Squat', k: 'lift', lift: 'back_squat', tempo: '3↓ 3↑',
       c: '3 s runter und 3 s hoch. Hält die Sehnenlast hoch, während die schweren Sätze kurz bleiben.' },
     sq_3rm: { n: 'Back Squat — 3RM-Test', cat: 'Squat', k: 'lift', lift: 'back_squat', test: true,
       c: 'Optional und nur bei Grün. In Stufen aufwärmen (etwa 50/70/80/90 % des Ziels), dann das Gewicht für genau 3 saubere Wiederholungen suchen, höchstens 3 Anläufe, kein Grinden. Das e1RM kannst du direkt als neues 1RM übernehmen. Wenn du testest, entfallen die Arbeitssätze danach.' },
-    lp_hsr: { n: 'Beinpresse Heavy-Slow', cat: 'Squat', k: 'lift', lift: 'leg_press', tempo: '3↓ 3↑',
-      c: 'Füße eher hoch und schulterbreit — weniger Kniemoment. 3 s runter, 3 s hoch, oben die Knie nicht durchstrecken. Tiefe nach Schmerz.' },
+    sq_str: { n: 'Back Squat — Kraft', cat: 'Squat', k: 'lift', lift: 'back_squat', tempo: 'schnell ↑',
+      c: 'Kontrolliert runter (etwa 2 s), unten nicht federn, dann mit maximaler Absicht hoch — jede Wiederholung so schnell du kannst, auch wenn die Stange schwer ist. 1–2 Wiederholungen im Tank, kein Grinden: Wird eine Wiederholung deutlich langsamer, ist der Satz zu Ende. Volle Tiefe, vor jeder Wiederholung Bauch fest. Rücken gereizt: Hack Squat statt Back Squat.' },
+    k_contrast: { n: '→ Kontrast: Box Jump nach jedem Satz', cat: 'Plyos', k: 'plyo', hi: true, contrast: true,
+      c: '60–90 s nach jedem Kniebeugen-Satz 3 Box Jumps mit maximaler Absicht: Armschwung, volle Hüftstreckung, weich auf der Box landen, runter steigen. Box so hoch, dass du oben nicht tief in die Hocke musst. Nutzt die Nachaktivierung der schweren Sätze und trainiert genau das, was gerade fehlt: Tempo. Werden die Sprünge sichtbar schlechter, für heute weglassen.' },
+    pc: { n: 'Power Clean', cat: 'Olympic', k: 'lift', lift: 'power_clean',
+      c: 'Vom Boden: erster Zug ruhig bis übers Knie, Stange nah am Körper, dann explosiv über Hüfte, Knie und Fuß strecken und hoch fangen (über der Parallele), Ellbogen schnell nach vorn. Jede Wiederholung neu aufsetzen. Wird die Stange langsam oder der Fang tief und unsauber: Gewicht runter — Geschwindigkeit vor Gewicht. Rücken neutral, vorher Bauch fest.' },
+    pc_3rm: { n: 'Power Clean — 3RM-Test', cat: 'Olympic', k: 'lift', lift: 'power_clean', test: true,
+      c: 'Nur bei Grün und frisch. In Stufen steigern (etwa 50/70/80/90 % des Ziels), dann das Gewicht für 3 saubere, schnelle Wiederholungen suchen, höchstens 3 Anläufe. Ein zu tief oder langsam gefangener Clean zählt nicht. Das e1RM kannst du direkt als neues 1RM übernehmen. Wenn du testest, entfallen die Arbeitssätze danach.' },
+    cpull_h: { n: 'Clean Pull schwer', cat: 'Olympic', k: 'lift', lift: 'power_clean',
+      c: 'Prozente vom Power-Clean-1RM. Wie der Clean, aber ohne Fangen: explosiv strecken, voll auf die Zehen, Schultern hoch, Arme lang, Stange nah. Trainiert die Kraft im Zug, die dem Power Clean zum nächsten Kilo fehlt — ohne Fangen und ohne Landung.' },
+    jsq: { n: 'Jump Squat mit Langhantel (leicht)', cat: 'Plyos', k: 'lift', lift: 'back_squat',
+      c: '25–30 % deines Kniebeugen-1RM: Viertelhocke, dann maximal abspringen, weich über die Hüfte landen, zwischen den Wiederholungen neu aufsetzen. In diesem Lastbereich liegt die Leistung nahe am Maximum — Kraft wird zu Tempo. Rückenfreundlicher mit Trap Bar oder Kurzhanteln.' },
+    box: { n: 'Box Jump (maximal)', cat: 'Plyos', k: 'plyo', hi: true,
+      c: 'Aus dem Stand mit Armschwung maximal hoch springen, weich auf der Box landen, runter steigen. Box hoch genug, dass es Anstrengung kostet, aber ohne tiefe Hocke bei der Landung. Volle Pause, jeder Sprung mit vollem Einsatz.' },
+    hack_hsr: { n: 'Hack Squat Heavy-Slow', cat: 'Squat', k: 'lift', tempo: '3↓ 3↑',
+      c: 'Rücken liegt am Polster an — entlastet die Lendenwirbelsäule. Füße schulterbreit, eher mittig bis hoch auf der Plattform: höher = mehr Gesäß, weiter unten = mehr Quadrizeps. 3 s runter, 3 s hoch, nur so tief wie schmerzarm, oben die Knie nicht durchstrecken. Last so wählen, dass 2–3 saubere Wiederholungen übrig bleiben.' },
     ext_hsr: { n: 'Beinstrecker einbeinig — Heavy-Slow', cat: 'Squat', k: 'lift', tempo: '3↑ 3↓',
-      c: '3 s hoch, 3 s runter, voller Weg, soweit schmerzarm. Links und rechts gleiche Wiederholungen, die schwächere Seite gibt das Gewicht vor. Merk dir das Gewicht je Seite — es zählt beim Übergang B → C.' },
+      c: '3 s hoch, 3 s runter, voller Weg, soweit schmerzarm. Links und rechts gleiche Wiederholungen, die schwächere Seite gibt das Gewicht vor.' },
     ext_ecc: { n: 'Beinstrecker exzentrisch — 2 hoch, 1 runter', cat: 'Squat', k: 'lift', tempo: '4 s ↓',
       c: 'Mit beiden Beinen hochdrücken, mit einem Bein in 4 s ablassen. Exzentrische Überlast ist die Stufe vor schnellen Bewegungen. Last etwa 10–20 % über deinem einbeinigen Heavy-Slow-Gewicht, Schmerz höchstens 2–3/10.' },
     calf_seat: { n: 'Wadenheben sitzend (Soleus) — schwer', cat: 'Wade', k: 'lift', tempo: '3↑ 3↓',
@@ -1693,7 +1695,7 @@ boot();
     hpc_3rm: { n: 'Hang Power Clean — 3RM-Test', cat: 'Olympic', k: 'lift', lift: 'hang_clean', test: true,
       c: 'Optional und nur bei Grün. In Stufen steigern, die Technik muss schnell bleiben. Wenn du testest, entfallen die Arbeitssätze danach.' },
     rdl: { n: 'Romanian Deadlift', cat: 'Hinge', k: 'lift', lift: 'rdl',
-      c: 'Knie leicht beugen und dann fixieren — sie wandern nicht weiter nach vorn. Hüfte nach hinten schieben, bis die Hamstrings ziehen, Stange am Bein, Rücken neutral. Hoch, indem du die Hüfte nach vorn schiebst und oben das Gesäß anspannst, ohne ins Hohlkreuz zu gehen. Spürst du vor allem die Oberschenkel-Vorderseite, beugst du die Knie zu stark: Gewicht runter.' },
+      c: 'Knie leicht beugen und dann fixieren — sie wandern nicht weiter nach vorn. Hüfte nach hinten schieben, bis die Hamstrings ziehen, Stange am Bein, Rücken neutral. Hoch, indem du die Hüfte nach vorn schiebst und oben das Gesäß anspannst, ohne ins Hohlkreuz zu gehen. Spürst du vor allem die Oberschenkel-Vorderseite, beugst du die Knie zu stark: Gewicht runter. Rücken gereizt: Cable Pull-Through oder einbeiniges RDL mit Kurzhantel.' },
     hip: { n: 'Hip Thrust', cat: 'Hinge', k: 'lift', lift: 'hip_thrust',
       c: 'Kinn Richtung Brust, Rippen unten, Becken oben leicht nach hinten gekippt. Schienbeine oben etwa senkrecht — Füße zu weit vorn = Hamstrings, zu nah = Quads. Volle Hüftstreckung, 1 s halten.' },
     bss: { n: 'Bulgarian Split Squat — hüftbetont', cat: 'Squat', k: 'lift', tempo: '3↓',
@@ -1711,11 +1713,11 @@ boot();
     broad: { n: 'Broad Jump mit Stand-Landung', cat: 'Plyos', k: 'plyo', hi: true,
       c: 'Vorher 2–3 lockere Steigerungssprünge. Dann maximal weit springen und die Landung 2 s halten. Über die Hüfte landen, jeder Sprung mit vollem Einsatz, volle Pause. Nur bei Grün.' },
     hurdle: { n: 'Hürdensprünge niedrig (kurzer Kontakt)', cat: 'Plyos', k: 'plyo', hi: true, gate: 'g3', alt: 'sj',
-      c: 'Niedrige Hürden (15–30 cm), 4 Sprünge am Stück mit kurzem Bodenkontakt, Knie bleiben weich. Erst nach drei Wochen durchgehend Grün. Bei Schmerz über 2/10 abbrechen.' },
+      c: 'Niedrige Hürden (15–30 cm), 4 Sprünge am Stück mit kurzem Bodenkontakt, Knie bleiben weich. Erst nach drei Wochen ohne gelben oder roten Tag. Bei Schmerz über 2/10 abbrechen.' },
     ddip: { n: 'Double-Dip Jump', cat: 'Plyos', k: 'plyo', hi: true, gate: 'g3', alt: 'broad',
-      c: 'Aus dem Stand kurz in die Viertelhocke, minimal hochfedern, sofort ein zweiter schneller Dip und maximal abspringen — der schnelle Wechsel wie im Anlauf. Beidbeinig über die Hüfte landen. Erst nach drei Wochen durchgehend Grün.' },
+      c: 'Aus dem Stand kurz in die Viertelhocke, minimal hochfedern, sofort ein zweiter schneller Dip und maximal abspringen — der schnelle Wechsel wie im Anlauf. Beidbeinig über die Hüfte landen. Erst nach drei Wochen ohne gelben oder roten Tag.' },
     depth: { n: 'Depth Jump (30 cm)', cat: 'Plyos', k: 'plyo', hi: true, gate: 'g3', alt: 'broad',
-      c: 'Von 30 cm fallen lassen (nicht abspringen), landen und sofort maximal hoch. Kurzer Kontakt, aber nicht steif. Die Höhe bleibt niedrig. Nur nach drei Wochen durchgehend Grün und nur, wenn heute Grün ist.' },
+      c: 'Von 30 cm fallen lassen (nicht abspringen), landen und sofort maximal hoch. Kurzer Kontakt, aber nicht steif. Die Höhe bleibt niedrig. Nur nach drei Wochen ohne gelben oder roten Tag und nur, wenn heute nichts zwickt.' },
     sjtest: { n: 'Standsprung-Test', cat: 'Plyos', k: 'test', sync: 'sj',
       c: 'Nach dem Aufwärmen, vor den schweren Sätzen. Ohne Anlauf und immer gleich ausgeführt (Ausholbewegung mit Armschwung). 3 Versuche, der beste zählt und landet automatisch im Sprung-Tab. Nur schmerzfrei, sonst auslassen. Liegt der Wert 5 % oder mehr unter dem letzten Test, beginnt der nächste Zyklus leichter.' },
     reach: { n: 'Reach-Test mit Anlauf', cat: 'Plyos', k: 'test', sync: 'reach',
@@ -1737,6 +1739,8 @@ boot();
   const e = (id, sets, reps, pct, o) => Object.assign({ id: id, sets: sets, reps: String(reps), pct: pct == null ? null : pct }, o || {});
   const W3 = [0, 0, 1], W12 = [1, 1, 0];
   const TEST = e('sjtest', 3, '1 Versuch', null, { w: W3 });
+  const CHECK = e('sjtest', 2, '1 Versuch', null, { n: 'Sprung-Check (Standsprung)',
+    c: 'Nach dem Aufwärmen, vor allem anderen: 2 Standsprünge mit Armschwung, immer gleich gemessen (Sprung-App, Matte oder Wand). Der bessere zählt und landet im Sprung-Tab. Die App vergleicht ihn mit deinen letzten drei Wochen: 5 % oder mehr darunter heißt müde, nicht schwach — dann heute jeden schweren Satz einen kürzer, Sprünge und Cleans normal, nichts erzwingen. Zwei Wochen in Folge darunter: nächste Woche als Entlastung fahren.' });
   const dayC = (ppSets, ppReps, ppPct, o) => {
     o = o || {};
     return [
@@ -1760,69 +1764,69 @@ boot();
     e('ankle', 2, '10 je Seite')
   ];
 
-  const ORDER = ['A', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3', 'D'];
+  const ORDER = ['A', 'K1', 'K2', 'K3', 'C1', 'C2', 'C3', 'D'];
   const MZ = {
     A: { t: 'Beruhigen & Basis', col: '#2dd4bf', int: '65–70', cap: { all: 20, hi: 0 },
       f: 'Isometrie täglich · Heavy-Slow bis parallel · im Gym nur flache Pogos',
-      key: 'Ziel: die Sehne beruhigen und belastbar machen. Isometrie 5×45 s jeden Tag — an freien Tagen zuhause als Spanish Squat oder Wandsitz. Kniebeuge und Beinpresse 3 s runter, 3 s hoch, nur so tief wie schmerzarm. Im Kraftraum bis 2/10, Morgen-Check täglich. Halle und Spiel laufen weiter, sie sind in der Saison dein Sprungreiz.',
+      key: 'Ziel: die Sehne beruhigen und belastbar machen. Isometrie 5×45 s jeden Tag — an freien Tagen zuhause als Spanish Squat oder Wandsitz. Kniebeuge und Hack Squat 3 s runter, 3 s hoch, nur so tief wie schmerzarm. Im Kraftraum bis 2/10, Morgen-Check täglich. Halle und Spiel laufen weiter, sie sind in der Saison dein Sprungreiz.',
       days: {
-        A: [e('iso_sp', 5, '45 s'), e('sq_hsr', 4, 8, [0.65, 0.70], { n: 'Back Squat Heavy-Slow (bis parallel)' }), e('lp_hsr', 3, 8, [0.55, 0.60]),
+        A: [e('big3', 1, '5-3-1'), e('iso_sp', 5, '45 s'), e('sq_hsr', 4, 8, [0.65, 0.70], { n: 'Back Squat Heavy-Slow (bis parallel)' }), e('hack_hsr', 3, 8),
             e('iso_ext', 3, '45 s je Bein'), e('calf_seat', 3, 10), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 3, '45 s'), e('pogo', 2, 10), TEST, e('cpull', 4, 3, [0.75, 0.80]), e('bss', 2, '8 je Bein', null, { n: 'Bulgarian Split Squat — Technik ohne Gewicht' }), e('rdl', 4, 6, [0.65, 0.70]),
+        B: [e('big3', 1, '5-3-1'), e('iso_sp', 3, '45 s'), e('pogo', 2, 10), TEST, e('cpull', 4, 3, [0.75, 0.80]), e('bss', 2, '8 je Bein', null, { n: 'Bulgarian Split Squat — Technik ohne Gewicht' }), e('rdl', 4, 6, [0.65, 0.70]),
             e('hip', 4, 8, [0.70, 0.725]), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 5, [0.70, 0.725], { iso: 5 })
       } },
-    B1: { t: 'Schwer & langsam I', col: '#7dd3fc', int: '70–73', cap: { all: 40, hi: 0 }, reach: true,
-      f: 'Heavy-Slow 4×8 · Beinstrecker einbeinig · Pogos und Landungen',
-      key: 'Heavy-Slow ist der Hauptreiz dieses Zyklus: Sehnen werden durch hohe Spannung über lange Zeit belastbar, nicht durch Sprünge. Last über die Wochen steigern, das Tempo bleibt 3 s / 3 s. Isometrie 2×30 s als Aufwärmtest vor Gym, Halle und Spiel. In W3 Reach-Test in der Halle.',
+    K1: { t: 'Kraft & Tempo I', col: '#7dd3fc', int: '78–83', cap: { all: 56, hi: 36 }, reach: true,
+      f: 'Kniebeuge 4×4 + Kontrastsprünge · Power Clean 5×3 · an Gym B zuerst springen',
+      key: 'Seit Ende November lief fast alles in 3 s / 3 s und ohne Maximalsprünge im Gym — gut für die Sehne, schlecht fürs Tempo. Ab jetzt umgekehrt: jede Wiederholung mit maximaler Absicht, Kontrast-Box-Jumps nach jedem Kniebeugen-Satz, an Gym B zuerst springen, dann schnelle Hanteln. Gym A schwer, Gym B schnell (zwei Tage vor dem Spiel). Das Volumen bleibt niedrig, weil Halle und Spiel dazukommen. Jeden Donnerstag Sprung-Check: Er zeigt, ob du wirklich tiefer springst oder nur müde bist. Weihnachtspause ohne Halle: optional freitags ein dritter Tag (Kniebeuge 3×5 bei 75 %, danach Box Jumps 3×3). In W3 Reach-Test, falls die Halle läuft.',
       days: {
-        A: [e('iso_sp', 2, '30 s'), e('sq_hsr', 4, 8, [0.70, 0.725]), e('lp_hsr', 3, 8, [0.60, 0.625]), e('ext_hsr', 3, '10 je Bein'),
-            e('calf_seat', 3, 10), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), e('pogo', 3, 10), TEST, e('land', 2, 5), e('cpull', 4, 3, [0.80, 0.825]), e('bss', 3, '8 je Bein'), e('rdl', 3, 6, [0.70, 0.725]),
-            e('hip', 4, 8, [0.725, 0.75]), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
-        C: dayC(4, 5, [0.725, 0.75])
+        A: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('pc', 5, 3, [0.70, 0.75]),
+            e('sq_str', 4, 4, [0.775, 0.825]), e('k_contrast', 4, 3), e('bss', 3, '6 je Bein'), e('calf_seat', 3, 8), e('abd', 2, '15 je Seite')],
+        B: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), CHECK, e('broad', 3, 3), e('hurdle', 3, 4),
+            e('hpc', 4, 3, [0.65, 0.70]), e('jsq', 3, 3, [0.25, 0.25]), e('rdl', 3, 5, [0.70, 0.75]), e('hip', 3, 6, [0.75, 0.775]), e('nordic', 3, 4)],
+        C: dayC(4, 4, [0.75, 0.775])
       } },
-    B2: { t: 'Schwer & langsam II', col: '#38bdf8', int: '75–78', cap: { all: 40, hi: 0 },
-      f: 'Heavy-Slow 4×6 · Haltesätze einbeinig bei 90° · Hang Power Clean',
-      key: 'Neu sind einbeinige Haltesätze an der Beinpresse (5 Sätze à 4 × 3 s bei 90°), zweimal pro Woche — in Studien blieben Spieler damit über eine Saison beschwerdefrei. Kniebeuge-Tiefe steigern, solange es schmerzarm bleibt. Aus dem Clean Pull wird der Hang Power Clean.',
+    K2: { t: 'Kraft & Tempo II', col: '#38bdf8', int: '83–88', cap: { all: 56, hi: 36 },
+      f: 'Kniebeuge 4×3 bis 87,5 % · Power Clean Doubles · schwerer Clean Pull',
+      key: 'Schwerer und kürzer: Dreier bei 82,5–87,5 % mit Kontrastsprüngen, Power Clean Doubles bis 85 %. Neu an Gym B ist der schwere Clean Pull mit 95–100 % deines Power-Clean-1RM — Kraft im Zug ohne Fangen. Jump Squats mit 30 %. Fällt der Sprung-Check zwei Wochen in Folge um 5 % oder mehr, die nächste Woche als Entlastung fahren.',
       days: {
-        A: [e('iso_sp', 2, '30 s'), e('sq_hsr', 4, 6, [0.75, 0.775]), e('hold_lp', 5, '4 × 3 s je Bein'), e('ext_hsr', 3, '8 je Bein'),
-            e('calf_seat', 3, 8), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), e('pogo', 3, 10), TEST, e('land', 2, 5), e('hpc', 5, 3, [0.70, 0.725]), e('bss', 3, '8 je Bein'), e('rdl', 3, 5, [0.75, 0.775]),
-            e('hip', 4, 6, [0.75, 0.775]), e('hold_lp', 5, '4 × 3 s je Bein'), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
-        C: dayC(4, 4, [0.775, 0.80])
-      } },
-    B3: { t: 'Schwer & langsam III', col: '#0ea5e9', int: '78–80', cap: { all: 40, hi: 0 }, reach: true,
-      f: 'Kniebeuge 5×5 mit 3 s runter · 3RM-Test in W3 bei Grün',
-      key: 'Die schwerste Phase in der Saison: 5×5 mit 3 s Exzentrik bei rund 80 %. In W3 testest du bei Grün das 3RM in Kniebeuge und Hang Power Clean, die App rechnet daraus das neue 1RM. Danach den Übergang B → C prüfen. In W3 Reach-Test in der Halle.',
-      days: {
-        A: [e('iso_sp', 2, '30 s'), e('sq_3rm', 1, '3RM', null, { w: W3 }),
-            e('sq_hsr', 5, 5, [0.775, 0.80], { n: 'Back Squat — 3 s runter', tempo: '3↓',
-              c: '3 s runter, normal hoch. Volle Tiefe, wenn sie schmerzarm ist, 2 Wiederholungen im Tank. In W3 entfallen diese Sätze, wenn du das 3RM testest.' }),
-            e('hold_lp', 5, '4 × 3 s je Bein'), e('ext_hsr', 3, '8 je Bein'), e('calf_seat', 3, 8), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), e('pogo', 3, 10), TEST, e('land', 2, 5), e('hpc_3rm', 1, '3RM', null, { w: W3 }), e('hpc', 5, 2, [0.75, 0.80]), e('bss', 3, '6 je Bein'),
-            e('rdl', 3, 5, [0.775, 0.80]), e('hip', 3, 6, [0.775, 0.80]), e('hold_lp', 5, '4 × 3 s je Bein'), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
+        A: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('pc', 5, 2, [0.80, 0.85]),
+            e('sq_str', 4, 3, [0.825, 0.875]), e('k_contrast', 4, 3), e('bss', 3, '6 je Bein'), e('calf_seat', 3, 8), e('abd', 2, '15 je Seite')],
+        B: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), CHECK, e('box', 3, 3), e('hurdle', 3, 4),
+            e('hpc', 3, 2, [0.70, 0.75]), e('cpull_h', 3, 3, [0.95, 1.0]), e('jsq', 3, 3, [0.30, 0.30]), e('rdl', 3, 5, [0.75, 0.775]), e('nordic', 3, 4)],
         C: dayC(4, 3, [0.80, 0.825])
+      } },
+    K3: { t: 'Kraft & Tempo III', col: '#0ea5e9', int: '88–90', cap: { all: 56, hi: 36 }, reach: true, wl: ['Aufbau', 'Aufbau+', 'Test'],
+      f: 'Doubles bis 90 % · Power Clean bis 90 % · 3RM-Test in W3',
+      key: 'Kraftspitze in der Saison: Kniebeuge-Doubles bei 87,5–90 %, Power Clean bis 90 %, Clean Pull über 100 %. W3 ist Testwoche: bei Grün und frisch das 3RM in der Kniebeuge (Gym A) und im Power Clean (Gym B), die App rechnet daraus das neue 1RM. Danach endet die Saison, ab C1 wird die Kraft in Sprunghöhe umgesetzt. In W3 Reach-Test in der Halle.',
+      days: {
+        A: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('pc', 4, 2, [0.85, 0.90], { w: W12 }),
+            e('sq_3rm', 1, '3RM', null, { w: W3 }), e('sq_str', 3, 2, [0.875, 0.90], { w: W12 }), e('k_contrast', 3, 3, null, { w: W12 }),
+            e('bss', 3, '6 je Bein'), e('calf_seat', 3, 8)],
+        B: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), CHECK, e('ddip', 3, 3), e('depth', 3, 3),
+            e('pc_3rm', 1, '3RM', null, { w: W3 }), e('hpc', 3, 2, [0.75, 0.775], { w: W12 }), e('cpull_h', 3, 2, [1.0, 1.05], { w: W12 }),
+            e('jsq', 3, 3, [0.30, 0.30], { w: W12 }), e('rdl', 3, 4, [0.775, 0.80]), e('nordic', 3, 4)],
+        C: dayC(4, 3, [0.825, 0.85], { bench: '6', pull: '4' })
       } },
     C1: { t: 'Kraft → Power I', col: '#fcd34d', int: '75–80', cap: { all: 52, hi: 32 },
       f: 'Sprung zuerst · Pause-Squat-Doubles · Exzentrik einbeinig',
-      key: 'Jetzt kommt Geschwindigkeit dazu: zuerst eine Sprung-Variante mit langem Kontakt, dann Pause-Squat-Doubles, danach 2×6 Heavy-Slow. Exzentrische Überlast am Beinstrecker einmal pro Woche. Nach Saisonende ersetzt die Sprung-Session am Samstag das Spiel — mit Timer, nie verlängern.',
+      key: 'Off-Season: Die Kraft aus K1–K3 wird jetzt in Sprunghöhe umgesetzt. Zuerst eine Sprung-Variante mit langem Kontakt, dann Pause-Squat-Doubles, danach 2×6 Heavy-Slow. Exzentrische Überlast am Beinstrecker einmal pro Woche, Haltesätze einbeinig als Bulgarian mit 2 s Pause. Nach Saisonende ersetzt die Sprung-Session am Samstag das Spiel — mit Timer, nie verlängern.',
       days: {
-        A: [e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('sj', 4, 4), e('sq_pause', 4, 2, [0.75, 0.80]), e('sq_back', 2, 6, [0.70, 0.70]),
+        A: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('sj', 4, 4), e('sq_pause', 4, 2, [0.75, 0.80]), e('sq_back', 2, 6, [0.70, 0.70]),
             e('ext_ecc', 3, '5 je Bein'), e('calf_seat', 3, 8), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), TEST, e('broad', 4, 4), e('hpc', 5, 2, [0.80, 0.825]), e('bss', 3, '6 je Bein', null, { tempo: '2↓' }), e('rdl', 3, 5, [0.75, 0.775]),
-            e('hip', 3, 6, [0.80, 0.80]), e('hold_lp', 3, '4 × 3 s je Bein'), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
+        B: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), TEST, e('broad', 4, 4), e('pc', 5, 2, [0.80, 0.825]), e('bss', 3, '6 je Bein', null, { n: 'Bulgarian Split Squat — Pause bei 90°', tempo: '2 s Pause', c: 'Wie oben, aber unten bei etwa 90° im vorderen Knie 2 s halten, dann hoch durch Strecken der Hüfte. Langer Schritt, Oberkörper 30–45° vor. Ersetzt die einbeinigen Haltesätze. kg = Gesamtgewicht beider Hanteln.' }), e('rdl', 3, 5, [0.75, 0.775]),
+            e('hip', 3, 6, [0.80, 0.80]), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 3, [0.80, 0.825], { bench: '6', pull: '4' }),
         S: [e('timer', 1, '', null, { min: [5, 10, 5] })]
       } },
     C2: { t: 'Kraft → Power II', col: '#fb923c', int: '80–90', cap: { all: 52, hi: 32 }, reach: true,
-      f: 'Doubles + Single 88–90 % · kurze Kontakte nach 3 Wochen Grün',
-      key: 'Kurze Kontakte (niedrige Hürden, Double-Dip) gibt es erst nach drei Wochen durchgehend Grün — sonst zeigt die App automatisch die Variante mit langem Kontakt. Der Top-Single bleibt schnell; wird er langsam, ist Schluss. In W3 Reach-Test in der Sprung-Session.',
+      f: 'Doubles + Single 88–90 % · kurze Kontakte bei ruhigen Knien',
+      key: 'Kurze Kontakte (niedrige Hürden, Double-Dip) gibt es, solange drei Wochen kein gelber oder roter Tag eingetragen ist — sonst zeigt die App automatisch die Variante mit langem Kontakt. Der Top-Single bleibt schnell; wird er langsam, ist Schluss. In W3 Reach-Test in der Sprung-Session.',
       days: {
-        A: [e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('hurdle', 4, 4), e('sq_pause', 3, 2, [0.80, 0.80]), e('sq_single', 1, 1, [0.88, 0.90], { w: W12 }),
+        A: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('hurdle', 4, 4), e('sq_pause', 3, 2, [0.80, 0.80]), e('sq_single', 1, 1, [0.88, 0.90], { w: W12 }),
             e('sq_back', 2, 6, [0.70, 0.70]), e('ext_ecc', 3, '5 je Bein'), e('calf_seat', 3, 8), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), TEST, e('ddip', 4, 4), e('hpc', 5, 2, [0.825, 0.85]), e('bss', 3, '6 je Bein', null, { tempo: '2↓' }), e('rdl', 3, 5, [0.775, 0.80]),
-            e('hip', 3, 6, [0.80, 0.825]), e('hold_lp', 3, '4 × 3 s je Bein'), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
+        B: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), TEST, e('ddip', 4, 4), e('pc', 5, 2, [0.825, 0.85]), e('bss', 3, '6 je Bein', null, { n: 'Bulgarian Split Squat — Pause bei 90°', tempo: '2 s Pause', c: 'Wie oben, aber unten bei etwa 90° im vorderen Knie 2 s halten, dann hoch durch Strecken der Hüfte. Langer Schritt, Oberkörper 30–45° vor. Ersetzt die einbeinigen Haltesätze. kg = Gesamtgewicht beider Hanteln.' }), e('rdl', 3, 5, [0.775, 0.80]),
+            e('hip', 3, 6, [0.80, 0.825]), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 3, [0.825, 0.85], { bench: '6', pull: '4' }),
         S: [e('reach', 3, '1 Versuch', null, { w: W3 }), e('timer', 1, '', null, { min: [15, 20, 10] })]
       } },
@@ -1830,37 +1834,37 @@ boot();
       f: 'Single 90–93 % · Depth Jump 30 cm bei Grün · Session 20 min',
       key: 'Höchste Intensität des Zyklus bei niedrigen Sprungzahlen: zwei Varianten à 3–4 × 4. Depth Jumps nur von 30 cm und nur bei Grün. Fällt der Standsprung um 5 % oder mehr, Zyklus abbrechen und eine Entlastungswoche einschieben.',
       days: {
-        A: [e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('hurdle', 4, 4), e('sq_pause', 2, 2, [0.80, 0.825]), e('sq_single', 1, 1, [0.90, 0.93], { w: W12 }),
+        A: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('hurdle', 4, 4), e('sq_pause', 2, 2, [0.80, 0.825]), e('sq_single', 1, 1, [0.90, 0.93], { w: W12 }),
             e('sq_back', 2, 6, [0.70, 0.70]), e('ext_ecc', 3, '5 je Bein'), e('calf_seat', 3, 8), e('calf_sl', 3, '10 je Seite'), e('abd', 3, '15 je Seite')],
-        B: [e('iso_sp', 2, '30 s'), TEST, e('depth', 3, 4), e('hpc', 4, 2, [0.85, 0.85]), e('bss', 3, '6 je Bein', null, { tempo: '2↓' }), e('rdl', 3, 5, [0.80, 0.80]),
-            e('hip', 3, 5, [0.825, 0.825]), e('hold_lp', 3, '4 × 3 s je Bein'), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
+        B: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), TEST, e('depth', 3, 4), e('pc', 4, 2, [0.85, 0.85]), e('bss', 3, '6 je Bein', null, { n: 'Bulgarian Split Squat — Pause bei 90°', tempo: '2 s Pause', c: 'Wie oben, aber unten bei etwa 90° im vorderen Knie 2 s halten, dann hoch durch Strecken der Hüfte. Langer Schritt, Oberkörper 30–45° vor. Ersetzt die einbeinigen Haltesätze. kg = Gesamtgewicht beider Hanteln.' }), e('rdl', 3, 5, [0.80, 0.80]),
+            e('hip', 3, 5, [0.825, 0.825]), e('nordic', 3, 5), e('copen', 3, '20 s je Seite')],
         C: dayC(4, 3, [0.85, 0.875], { bench: '6', pull: '4' }),
         S: [e('timer', 1, '', null, { min: [20, 20, 10] })]
       } },
     D: { t: 'Test & Übergang', col: '#a78bfa', int: '80–85', cap: { all: 32, hi: 12 }, wl: ['Taper', 'Test', 'Übergang'],
       f: 'Taper · Tests in W2 · lockerer Übergang',
-      key: 'W1 Taper: Volumen runter, Last bleibt. W2 Tests: Standsprung, Reach, 3RM in Kniebeuge und Hang Power Clean — nur bei Grün. W3 Übergang: locker. Danach planen wir mit deinen Testwerten den nächsten Zyklus.',
+      key: 'W1 Taper: Volumen runter, Last bleibt. W2 Tests: Standsprung, Reach, 3RM in Kniebeuge und Power Clean — nur bei Grün. W3 Übergang: locker. Danach planen wir mit deinen Testwerten den nächsten Zyklus.',
       weeks: [
-        { A: [e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('sj', 3, 4), e('sq', 3, 3, 0.85), e('ext_hsr', 2, '8 je Bein'),
+        { A: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('sj', 3, 4), e('sq', 3, 3, 0.85), e('ext_hsr', 2, '8 je Bein'),
               e('calf_seat', 2, 8), e('calf_sl', 2, '10 je Seite'), e('abd', 2, '15 je Seite')],
-          B: [e('iso_sp', 2, '30 s'), e('hpc', 3, 2, 0.85), e('bss', 2, '6 je Bein', null, { tempo: '2↓' }), e('rdl', 2, 5, 0.75), e('hip', 2, 6, 0.80), e('hold_lp', 3, '4 × 3 s je Bein'), e('nordic', 2, 5)],
+          B: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('pc', 3, 2, 0.85), e('bss', 2, '6 je Bein', null, { tempo: '2↓' }), e('rdl', 2, 5, 0.75), e('hip', 2, 6, 0.80), e('nordic', 2, 5)],
           C: dayCLight(3, 3, 0.80),
           S: [e('timer', 1, '', null, { min: [10, 10, 10] })] },
-        { A: [e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('sjtest', 3, '1 Versuch'),
+        { A: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('pogo', 2, 10), e('sjtest', 3, '1 Versuch'),
               e('sq_3rm', 1, '3RM', null, { c: 'Nur bei Grün. In Stufen aufwärmen, dann das Gewicht für genau 3 saubere Wiederholungen suchen, höchstens 3 Anläufe. Bei Gelb oder Rot: stattdessen 3×3 bei 80 %. Das e1RM kannst du direkt als neues 1RM übernehmen.' }),
               e('calf_seat', 2, 8), e('abd', 2, '15 je Seite')],
-          B: [e('iso_sp', 2, '30 s'),
-              e('hpc_3rm', 1, '3RM', null, { c: 'Nur bei Grün. In Stufen steigern, die Technik muss schnell bleiben. Bei Gelb oder Rot: 3×2 bei 75 %.' }),
+          B: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'),
+              e('pc_3rm', 1, '3RM', null, { c: 'Nur bei Grün. In Stufen steigern, die Technik muss schnell bleiben. Bei Gelb oder Rot: 3×2 bei 75 %.' }),
               e('rdl', 2, 5, 0.75), e('hip', 2, 6, 0.80), e('nordic', 2, 5)],
           C: dayCLight(3, 3, 0.80),
           S: [e('reach', 3, '1 Versuch')] },
-        { A: [e('iso_sp', 2, '30 s'), e('sq_hsr', 2, 6, 0.70), e('ext_hsr', 2, '8 je Bein'), e('calf_seat', 2, 10), e('abd', 2, '15 je Seite')],
-          B: [e('iso_sp', 2, '30 s'), e('hpc', 3, 2, 0.75), e('bss', 2, '8 je Bein'), e('rdl', 2, 5, 0.70), e('hip', 2, 8, 0.70), e('nordic', 2, 5)],
+        { A: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('sq_hsr', 2, 6, 0.70), e('ext_hsr', 2, '8 je Bein'), e('calf_seat', 2, 10), e('abd', 2, '15 je Seite')],
+          B: [e('big3', 1, '5-3-1'), e('iso_sp', 2, '30 s'), e('pc', 3, 2, 0.75), e('bss', 2, '8 je Bein'), e('rdl', 2, 5, 0.70), e('hip', 2, 8, 0.70), e('nordic', 2, 5)],
           C: dayCLight(3, 5, 0.70),
           S: [] }
       ] }
   };
-  const DAYN = { A: 'Gym A · Schwer & langsam', B: 'Gym B · Schnell & Hüfte', C: 'Tag C · Oberkörper & Knie', S: 'Sprung-Session' };
+  const DAYN = { A: 'Gym A · Kraft', B: 'Gym B · Schnell & Hüfte', C: 'Tag C · Oberkörper & Knie', S: 'Sprung-Session' };
   const DAYS = { A: 'Gym A', B: 'Gym B', C: 'Tag C', S: 'Sprung' };
   const FIELDS = {
     lift: [['kg', 'kg', 'decimal'], ['reps', 'Wdh', 'numeric'], ['rpe', 'RPE', 'decimal']],
@@ -2024,7 +2028,7 @@ boot();
       data++;
       if (r.st !== 'green') bad++;
     }
-    return { ok: bad === 0 && data >= 6, bad: bad, data: data };
+    return { ok: bad === 0, bad: bad, data: data };
   }
 
   /* ---------- Tagesinhalt ---------- */
@@ -2216,13 +2220,13 @@ boot();
     opts = opts || {};
     const c = cfg();
     let title, g, intro, repCode = opts.repCode || null;
-    if (which === 'g1') { g = gateG1(); title = 'Übergang A → B'; intro = 'Weiter zu Heavy-Slow, wenn alle Punkte erfüllt sind. Sonst Phase A wiederholen.'; }
+    if (which === 'g1') { g = gateG1(); title = 'Übergang A → K1'; intro = 'Weiter zu den Kraftblöcken, wenn alle Punkte erfüllt sind. Sonst Phase A wiederholen.'; }
     else if (which === 'g2') { g = gateG2(); title = 'Übergang B → C'; intro = 'Erst dann kommen Pause-Squats, Exzentrik und Sprung-Varianten dazu. Sonst B3 wiederholen.'; }
     else {
       const r = gateG3(opts.evalD || today());
-      g = { ok: r.ok, items: [{ ok: r.ok, t: 'Drei Wochen durchgehend Grün', d: r.data + ' Tage mit Daten in 21 Tagen · ' + (r.bad ? r.bad + ' davon Gelb oder Rot' : 'alle Grün') + ' (mindestens 6 nötig)' }] };
-      title = 'Kurze Kontakte (C2, C3)';
-      intro = r.ok ? 'Freigegeben: Hürden, Double-Dip und Depth Jump erscheinen im Plan.' : 'Noch gesperrt: Die App zeigt stattdessen Sprünge mit langem Kontakt. Wird es bis Ende C1 nichts, C1 wiederholen.';
+      g = { ok: r.ok, items: [{ ok: r.ok, t: 'Drei Wochen ohne gelben oder roten Tag', d: r.data + ' Tage mit Einträgen in 21 Tagen · ' + (r.bad ? r.bad + ' davon Gelb oder Rot' : 'keiner Gelb oder Rot') }] };
+      title = 'Kurze Kontakte';
+      intro = r.ok ? 'Freigegeben: Hürden, Double-Dip und Depth Jump erscheinen im Plan.' : 'Noch gesperrt: Die App zeigt stattdessen Sprünge mit langem Kontakt. Sobald drei Wochen ohne Gelb oder Rot vergangen sind, erscheinen sie automatisch.';
     }
     const conf = c.gates[which];
     let li = g.items.map(x => {
@@ -2248,9 +2252,6 @@ boot();
     if (p.state !== 'run') return '';
     const code = p.meso.code, c = cfg();
     if (code === 'A' && p.wi === 2) return gateCardHTML('g1', { repCode: 'A' });
-    if (code === 'B1' && p.wi === 0 && !c.gates.g1) return gateCardHTML('g1', { repCode: 'A' });
-    if (code === 'B3' && p.wi === 2) return gateCardHTML('g2', { repCode: 'B3' });
-    if (code === 'C1' && p.wi === 0 && !c.gates.g2) return gateCardHTML('g2', { repCode: 'B3' });
     if (code === 'C1' && p.wi === 2) return gateCardHTML('g3', { repCode: 'C1' });
     return '';
   }
@@ -2347,7 +2348,7 @@ boot();
       + jump
       + '<div class="stagger">' + cards + '</div>'
       + schedCardHTML()
-      + '<div class="foot">Long Conjugate · Sehne zuerst · 3-Wochen-Zyklen<br>Gesteuert über die Reaktion der Sehne, nicht über den Kalender</div>';
+      + '<div class="foot">Long Conjugate · schwer, aber schnell · 3-Wochen-Zyklen<br>Gesteuert über Sprung-Check und Knie-Ampel</div>';
   }
 
   /* ---------- Training: Detail ---------- */
@@ -2368,11 +2369,39 @@ boot();
     });
     return best;
   }
+  // Bester Sprung-Check der letzten drei Wochen vor der angezeigten Woche
+  function checkRef() {
+    if (!CTX) return null;
+    const idx = {};
+    seq().forEach((m, i) => { idx[m.ns] = i; });
+    let best = null;
+    Object.keys(DB.training.log).forEach(k => {
+      if (k.indexOf('z2:') !== 0) return;
+      const pt = k.split(':');
+      if (pt.length !== 6 || pt[4] !== 'sjtest' || idx[pt[1]] == null) return;
+      const ord = idx[pt[1]] * 3 + (+pt[3]);
+      if (ord >= CTX.ord || ord < CTX.ord - 3) return;
+      const v = num((DB.training.log[k] || {}).cm);
+      if (v != null && (best == null || v > best)) best = v;
+    });
+    return best;
+  }
   function e1rm(kg, reps) { return reps <= 1 ? kg : kg * (1 + reps / 30); }
   function summary(it, lg) {
     lg = lg || {};
     const k = it.L.k;
-    if (k === 'test') return lg.cm ? E(lg.cm) + ' cm' : '';
+    if (k === 'test') {
+      if (!lg.cm) return '';
+      let h = E(lg.cm) + ' cm';
+      const v = num(lg.cm), ref = it.id === 'sjtest' ? checkRef() : null;
+      if (v != null && ref) {
+        const d = (v - ref) / ref * 100;
+        const col = d <= -5 ? 'var(--bad)' : (d >= 0 ? 'var(--good)' : 'var(--muted)');
+        h += ' · <b style="color:' + col + '">' + (d > 0 ? '+' : '') + fmtN(d) + ' %</b> zu den letzten 3 Wochen (' + fmtN(ref) + ' cm)'
+          + (d <= -5 ? ' — müde: heute jeden schweren Satz einen kürzer' : '');
+      }
+      return h;
+    }
     if (k === 'timer') return [lg.jumps ? E(lg.jumps) + ' Sprünge' : '', lg.pain ? 'Schmerz ' + E(lg.pain) : ''].filter(Boolean).join(' · ');
     if (k === 'iso') return [lg.kg ? E(lg.kg) + ' kg' : '', lg.sec ? E(lg.sec) + ' s' : '', lg.pain ? 'Schmerz ' + E(lg.pain) : ''].filter(Boolean).join(' · ');
     const parts = [lg.kg ? E(lg.kg) + ' kg' : '', lg.reps ? '× ' + E(lg.reps) : '', lg.rpe ? 'RPE ' + E(lg.rpe) : '', (k === 'hold' && lg.pain) ? 'Schmerz ' + E(lg.pain) : ''].filter(Boolean);
@@ -2442,7 +2471,7 @@ boot();
       if (it.tempo) tg += '<div class="tg"><div class="k">Tempo</div><div class="v" style="font-size:13px">' + E(it.tempo) + '</div></div>';
     }
     let flags = '';
-    if (it.altOf) flags += '<div class="mz-flag alt">Statt ' + E(LIB[it.altOf].n) + ' — kurze Kontakte erst nach 3 Wochen Grün</div>';
+    if (it.altOf) flags += '<div class="mz-flag alt">Statt ' + E(LIB[it.altOf].n) + ' — kurze Kontakte erst nach 3 Wochen ohne Gelb/Rot</div>';
     if (dim) flags += '<div class="mz-flag skip">Heute streichen — Ampel ' + E(LBL[ctx.amp]) + '</div>';
     const lastH = last ? '<div class="mz-last">Zuletzt (' + E(last.ns + ' W' + (last.wi + 1)) + '): <b>' + fmtN(last.kg) + ' kg' + (last.reps ? ' × ' + E(last.reps) : '') + '</b></div>' : '';
     let body;
@@ -2459,7 +2488,7 @@ boot();
     } else {
       body = lastH + '<div class="cues">' + E(it.c) + '</div>' + setsHTML(it, kbase, ctx.col, kg != null ? fmtN(kg) : (last ? fmtN(last.kg) : null));
     }
-    return '<div class="ex' + (dim ? ' mz-dim' : '') + '" style="--cat:' + cat + '">'
+    return '<div class="ex' + (L.contrast ? ' contrast' : '') + (dim ? ' mz-dim' : '') + '" style="--cat:' + cat + '">'
       + '<div class="top"><h4>' + E(it.n) + '</h4><span class="cat-pill">' + E(L.k === 'timer' ? 'Timer' : L.cat) + '</span></div>'
       + flags + '<div class="targets">' + tg + '</div>' + body + '</div>';
   }
@@ -2525,13 +2554,14 @@ boot();
     const contacts = '<div class="mz-contacts"><span><b class="' + (over ? 'over' : '') + '">' + ctc.all + '</b>Gym-Kontakte diese Woche</span><span><b>' + ctc.hi + '</b>intensiv</span>'
       + '<span>Obergrenze ' + M.cap.all + (M.cap.hi ? ' / ' + M.cap.hi : '') + '</span>' + (ctc.test ? '<span>+' + ctc.test + ' Testsprünge</span>' : '') + '</div>';
     const notes = [];
-    if (!M.weeks && wi === 2) notes.push('Entlastungswoche: Sätze rund 40 % weniger, die Last bleibt. Diese Woche Standsprung-Test (Tag B) und VISA-P-Fragebogen — beides im Sprung-Tab.');
+    if (!M.weeks && wi === 2) notes.push(M.wl && M.wl[2] === 'Test'
+      ? 'Testwoche: 3RM in der Kniebeuge (Gym A) und im Power Clean (Gym B), nur bei Grün und frisch. Alle anderen Übungen rund 40 % weniger Sätze. VISA-P im Sprung-Tab.'
+      : 'Entlastungswoche: Sätze rund 40 % weniger, die Last bleibt. Diese Woche Standsprung-Test (Tag B) und VISA-P-Fragebogen — beides im Sprung-Tab.');
     if (M.reach && wi === 2 && season) notes.push('Diese Woche Reach-Test in der Halle: 3 Anlaufsprünge, der beste zählt — Eintrag im Sprung-Tab.');
     if (season) notes.push('Saisonwoche: Halle ' + (c.hall.length ? c.hall.slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(d => WDN[d]).join(', ') : '–') + (c.match != null ? ' · Spiel ' + WDN[c.match] : '') + '. Keine zusätzliche Sprung-Session neben Halle und Spiel.');
     else notes.push('Off-Season: Die Sprung-Session ersetzt das Spiel. Läuft doch Hallentraining, fällt sie weg.');
     let gate = '';
     if (code === 'A') gate = gateCardHTML('g1', { repCode: 'A' });
-    else if (code === 'B3') gate = gateCardHTML('g2', { repCode: 'B3' });
     else if (code === 'C1') gate = gateCardHTML('g3', { repCode: 'C1', evalD: evalD });
     else if (code === 'C2' || code === 'C3') gate = gateCardHTML('g3', { evalD: evalD });
     const mini = isCur
@@ -2660,13 +2690,15 @@ boot();
   function guideHTML() {
     const P = [
       ['Long Conjugate statt Blöcke', 'Kraft, Power und Sprünge laufen das ganze Jahr parallel, nur die Anteile verschieben sich. Cleans und eine kleine Sprungdosis sind in jeder Phase dabei; das Defizit bekommt das meiste Volumen.'],
-      ['Die Sehne zuerst', 'Stufen wie in der Reha: Isometrie → schwer und langsam (3 s / 3 s) → exzentrische Überlast → schnell → Plyos. Mindestens drei Wochen je Stufe, weiter nur bei Grün. Sehnen werden durch hohe Spannung über lange Zeit belastbar; Plyos machen sie bei Erwachsenen nicht steifer.'],
-      ['3-Wochen-Zyklen', 'Zwei Aufbauwochen, eine Entlastung mit rund 40 % weniger Sätzen bei gleicher Last. 48–72 h zwischen harten Sehnentagen; harte Tage bündeln (Gym am Hallentag, Gym zuerst). Nach einem Doppelspieltag oder Turnier wird die Folgewoche zur Entlastung.'],
-      ['Sprungdosis mit Deckel', 'Gym-Kontakte pro Woche: Phase A 20 · B 40 · C bis 52 (davon bis 32 intensiv) · D bis 32. In der Saison sind Halle und Spiel der Sprungreiz. Die Sprung-Session mit Timer gibt es erst in der Off-Season: 5 min, pro Woche 5 min mehr, Deckel 20 min, nie verlängern.'],
-      ['Gesteuert wird über die Sehne', 'Im Kraftraum bis 2/10, Maximalsprünge nur schmerzfrei, den Sprungteil bei 3/10 beenden. Das Aufwärmen ist der Test: Wird es von Satz zu Satz besser? Entscheidend ist der Stand nach 48 h. Die Ampel auf der Übersicht rechnet das aus Morgen-Check und Trainingsschmerz.'],
-      ['Übergänge statt Kalender', 'A → B: sieben Tage Morgen-Check bis 2, Training bis 2, keine Reaktion über 48 h. B → C: neun Wochen Heavy-Slow, drei Wochen ohne Rot, einbeinige Kniebeuge auf dem Schrägbrett bis 1, Beinstrecker links und rechts höchstens 10 % auseinander. Kurze Kontakte erst nach drei Wochen durchgehend Grün. Verfehlt? Mesozyklus wiederholen.'],
-      ['Tests', 'Alle drei Wochen in der Entlastung: Standsprung (3 Versuche) und VISA-P. Etwa alle sechs Wochen Reach. In W12 und W23 das 3RM in Kniebeuge und Hang Power Clean, nur bei Grün. Fällt der Standsprung um 5 % oder mehr, beginnt der nächste Zyklus leichter.'],
-      ['Saison und Off-Season', 'Die ersten 13 Wochen laufen in der Saison: zwei Bein-Einheiten erhalten die Kraft, eine schwere pro Woche ist das Minimum. Nach Saisonende ersetzt die Sprung-Session am Samstag das Spiel. Depth Jumps erst in C3, nur von 30 cm.']
+      ['Erst die Sehne, jetzt das Tempo', 'Phase A hat die Sehne mit Isometrie und Heavy-Slow belastbar gemacht. Seit die Knie ruhig sind, ist Tempo der Engpass: Kraft lässt sich langsam aufbauen, Explosivität nur mit schnellen Bewegungen. Deshalb ab K1 jede Wiederholung mit maximaler Absicht, Kontrastsprünge nach schweren Kniebeugen und an Gym B zuerst springen.'],
+      ['Explosivität in der Saison', 'Mitten in der Saison drücken drei Dinge: Müdigkeit aus Halle und Spiel, wochenlang langsames Tempo und kaum Maximalsprünge im Gym. Gegenmittel: wenige Maximalsprünge frisch am Anfang jeder Einheit, Kontrast nach schweren Sätzen, Jump Squats mit 25–30 %, Cleans — und genug Schlaf und Essen. Ob du wirklich tiefer springst oder nur müde bist, zeigt der Sprung-Check.'],
+      ['3-Wochen-Zyklen', 'Zwei Aufbauwochen, eine Entlastung mit rund 40 % weniger Sätzen bei gleicher Last. Gym A schwer, möglichst weit weg vom Spiel; Gym B schnell und kürzer, zwei Tage davor. Gym zuerst, mehrere Stunden vor der Halle. Nach einem Doppelspieltag oder Turnier wird die Folgewoche zur Entlastung.'],
+      ['Sprungdosis mit Deckel', 'Gym-Kontakte pro Woche: Phase A 20 · K bis 56 (davon bis 36 intensiv) · C bis 52 · D bis 32. In der Saison kommen Halle und Spiel dazu — deshalb wenige, aber maximale Sprünge mit voller Pause. Die Sprung-Session mit Timer gibt es erst in der Off-Season: 5 min, pro Woche 5 min mehr, Deckel 20 min, nie verlängern.'],
+      ['Steuerung: Sprung-Check und Ampel', 'Jeden Donnerstag zwei Standsprünge vor dem Training. Liegt der bessere 5 % oder mehr unter deinen letzten drei Wochen, ist das Nervensystem müde: heute jeden schweren Satz einen kürzer, Sprünge und Cleans normal, nichts erzwingen. Zwei Wochen in Folge darunter: nächste Woche Entlastung. Die Knie-Ampel bleibt als Frühwarnsystem — Morgen-Check, sobald sich ein Knie meldet.'],
+      ['Übergänge', 'A → K: erledigt, die Knie sind ruhig. Kurze Kontakte (Hürden, Double-Dip, Depth Jump) zeigt die App, solange in drei Wochen kein gelber oder roter Tag eingetragen ist — sonst die Variante mit langem Kontakt.'],
+      ['Tests', 'Jeden Donnerstag Sprung-Check. Alle drei Wochen VISA-P. Reach in K1 und K3 (Halle) und in C2. In W12 (K3) und W23 das 3RM in Kniebeuge und Power Clean, nur bei Grün und frisch. Fällt der Standsprung um 5 % oder mehr, beginnt der nächste Zyklus leichter.'],
+      ['Rücken', 'Vor Gym A und B kommt McGills Big 3 als Rumpf-Aufwärmen. Reagiert der untere Rücken: Hack Squat statt Back Squat, Cable Pull-Through oder einbeiniges RDL statt RDL, Hip Thrust ohne Hohlkreuz — und dieselbe Regel wie beim Knie: im Training höchstens 3/10, am nächsten Morgen nicht schlechter. Ausstrahlung ins Bein, Taubheit oder Kraftverlust: Arzt.'],
+      ['Saison und Off-Season', 'Bis Saisonende laufen K1–K3: zwei Bein-Tage bauen in der Saison Kraft auf, solange das Volumen klein bleibt und nichts grindet. Nach Saisonende ersetzt die Sprung-Session am Samstag das Spiel, und ab C1 wird die Kraft in Sprunghöhe umgesetzt. Depth Jumps nur von 30 cm.']
     ];
     const cards = P.map((x, i) => '<div class="card gp" style="border-left-color:#2dd4bf"><h4><span class="num" style="color:#2dd4bf">' + p2(i + 1) + '</span>' + E(x[0]) + '</h4><p>' + E(x[1]) + '</p></div>').join('');
     const amp = '<div class="card mz-amptbl"><h3>Knie-Ampel</h3>'
@@ -2704,7 +2736,7 @@ boot();
       hero.outerHTML = heroHTML(p);
       const eb = Array.prototype.find.call(screen.querySelectorAll('.section-eyebrow'), x => x.textContent.trim() === 'Trainings-Prinzip');
       const pc = eb && eb.nextElementSibling && eb.nextElementSibling.querySelector('.ph');
-      if (pc) pc.textContent = 'Gesteuert wird über die Reaktion der Sehne, nicht über den Kalender. Schwer und langsam zuerst, Sprünge mit Deckel, und jeder Übergang muss verdient sein.';
+      if (pc) pc.textContent = 'Schwer heben, aber jede Wiederholung so schnell wie möglich. Sprünge frisch und zuerst, wenig Volumen in der Saison — und der Sprung-Check zeigt, ob du müde bist oder wirklich nachlässt.';
     }
   }
   function postJump() {
@@ -2968,6 +3000,13 @@ boot();
   });
 
   /* ---------- Start ---------- */
+  // Das Knie-Block-Add-on springt auf einem neuen Gerät einmalig in den Knie-Block.
+  // Läuft MZ2 schon, geht es stattdessen zur Übersicht.
+  if (S.view === 'training' && S.mesoIdx != null && DATA.mesos[S.mesoIdx] && DATA.mesos[S.mesoIdx].code === 'K' && pos(today()).state !== 'pre') {
+    S.view = 'home'; S.mesoIdx = null;
+  }
   render();
 })();
 </script>
+</body>
+</html>
